@@ -1,6 +1,6 @@
 {
   "name": "free-search-cli",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Command-line web search with zero API keys — 25 free engines, failure-aware fallback, parallel fan-out",
   "type": "module",
   "license": "MIT",
@@ -30,7 +30,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "free-search-core": "^0.1.5"
+    "free-search-core": "^0.2.0"
   },
   "repository": {
     "type": "git",
