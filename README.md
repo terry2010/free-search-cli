@@ -1,5 +1,11 @@
 # free-search-cli
 
+[![npm](https://img.shields.io/npm/v/free-search-cli)](https://www.npmjs.com/package/free-search-cli)
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![engines](https://img.shields.io/badge/keyless%20engines-25-blue)](https://github.com/terry2010/free-search-core)
+[![llms.txt](https://img.shields.io/badge/llms.txt-agent--readable-purple)](llms.txt)
+
+
 Command-line web search with zero API keys — 25 free engines, failure-aware fallback, parallel fan-out.
 
 Part of the [free-search](https://github.com/terry2010/free-search) family — the same keyless multi-engine engine chain, packaged under this name.
