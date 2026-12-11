@@ -2,4 +2,4 @@
 // Thin shell: the implementation lives in free-search-core (runCli).
 import { runCli } from "free-search-core";
 
-process.exitCode = await runCli(process.argv.slice(2), { progname: "free-search" });
+process.exitCode = await runCli(process.argv.slice(2), { progname: "free-search", searchToolName: "free_search", fetchToolName: "free_fetch", probeToolName: "free_search_test" });
