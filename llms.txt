@@ -1,32 +1,74 @@
 # free-search-cli
 
-> Command-line web search with zero API keys — 25 free engines, failure-aware fallback, parallel fan-out. Keyless — no API keys, no accounts. Part of the free-search family.
+> Command-line web search with zero API keys — 25 free engines, no accounts, works with any model. The CLI twin of the free-search flagship: same engine chain, pure-terminal packaging. Also serves as a stdio MCP server via `--mcp`.
 
-In plain words: this package lets you (or your AI agent) search the web for free. It uses 25 search engines that don't require sign-up, automatically avoids the ones that are failing right now, and can query several at once to cross-check answers.
+## What it is in plain words
+
+Web search usually requires signing up for an API key and often a credit card. free-search-cli does not: it queries 25 free search engines (Bing, DuckDuckGo, Exa, Tavily, Parallel, Tinyfish, Keenable and more) through anonymous tiers and keyless endpoints, at human-scale rates. When one engine rate-limits, bot-walls or runs out of quota, a fallback chain tries the next one — and remembers the failure, so dead engines are skipped instead of retried. Cost: $0. Accounts needed: none.
 
 ## Install
 
-- `npm install -g free-search-cli`
+- `npm install -g free-search-cli` — or one-off `npx free-search-cli "query"` without installing
+- Requires Node.js >= 20
 
 ## Use
 
 - `free-search "query"` — search with automatic engine fallback
-- `free-search "query" --all` — parallel fan-out with consensus ranking
+- `free-search "query" --all` — parallel fan-out with consensus ranking (URLs seen by multiple engines rank higher)
 - `free-search "query" --engine bing` — pin one engine
-- `free-search --test` — health-probe every engine right now
-- `free-search --mcp` — run as a stdio MCP server
-- `free-search --engines` — list engine ids
-- `free-search --fetch <url>` — fetch a page and extract its main content as clean markdown (--max-chars N to cap)
+- `free-search --test` — live health probe of every engine right now
+- `free-search --engines` — list all 25 engine ids
+- `free-search --fetch <url>` — fetch a page, get clean markdown (`--max-chars N` to cap)
+- `free-search --mcp` — serve as a stdio MCP server (see below)
+
+## MCP mode (`--mcp`)
+
+`free-search --mcp` (or `npx -y free-search-cli --mcp`) starts a stdio MCP server exposing three tools:
+
+- `free_search` — `query` (required) · `engine` (pin one, or `"all"` for consensus fan-out) · `maxResults` (1–30)
+- `free_fetch` — `url` (required) · `maxChars` (optional)
+- `free_search_test` — `engine` (optional) — live engine health probe with latency and failure classes
+
+Wire tool names are env-overridable via `FS_TOOL_SEARCH` / `FS_TOOL_FETCH` / `FS_TOOL_PROBE` — host plugins use this to serve bare `search`/`fetch`/`probe` names.
+
+Host config example:
+```json
+{ "mcpServers": { "free-search": { "command": "npx", "args": ["-y", "free-search-cli", "--mcp"] } } }
+```
+
+## Which package should I install?
+
+The `free-search` name is claimed by several family packages — pick by what you need:
+
+- **Terminal search/CLI work** → this package (`free-search-cli`) or the flagship `free-search` — identical engine chain and identical `free-search` command (true twins; whichever installs last wins on PATH, behavior is the same).
+- **MCP server for an AI host** → prefer `@free-search/mcp` (canonical shell — every family plugin wraps it). This package's `--mcp` mode is a valid zero-extra-install alternative when you already have the CLI.
+- **`web_*`-prefixed tool names** → `@websearch/mcp`.
+- **Beware**: the unscoped `free-mcp-search` package also claims the `free-search` bin but defaults to MCP-server-first — if `free-search` with no args blocks waiting for JSON-RPC instead of printing CLI help, that is the package you got.
 
 ## Key facts
 
-- 25 keyless engines; engines that soft-block or rate-limit cool down automatically
-- Zero runtime dependencies beyond free-search-core; Node.js >= 20
-- Fan-out merges duplicate URLs and ranks results seen by multiple engines first
+- 25 keyless engines behind one failure-aware fallback chain; failure classes each get their own cooldown, persisted across restarts
+- Consensus fan-out merges duplicate URLs and ranks cross-engine agreement first
+- Engine traffic honors `HTTP_PROXY`/`HTTPS_PROXY`/`NO_PROXY` (including lowercase) — works in proxied and CN-style networks
+- Zero runtime dependencies beyond `free-search-core@^0.2.0` (resolved at install time — this package floats on core minor releases by design; the MCP shell packages instead bundle core for offline installs)
+- Local debug log (JSONL evidence, server-side only): `free-search --mcp` honors the same `~/.free-search/config.json` `{"debugLog": true}` toggle as every family shell
+- MIT license; derived from dsh-free-search by dshtoo (MIT)
 
 ## Family links
 
-- https://github.com/terry2010/free-search — flagship CLI + MCP server
-- https://github.com/terry2010/free-search-core — shared engine-chain library
-- https://github.com/terry2010/opencode-free-search — opencode plugin
-- https://github.com/terry2010/pi-free-search — pi coding agent extension
+- https://github.com/terry2010/free-search — flagship CLI + `--mcp` (same `free-search` bin, true twin)
+- https://github.com/terry2010/free-search-cli — this repo
+- https://github.com/terry2010/free-search-core — shared engine-chain library (single source of truth)
+- https://github.com/terry2010/free-search-mcp — canonical MCP shell `@free-search/mcp` (all family plugins wrap it)
+- https://github.com/terry2010/free-mcp-search — unscoped MCP shell alias
+- https://github.com/terry2010/websearch-mcp — `@websearch/mcp` / `@websearch/cli` web_* shells
+- https://github.com/terry2010/free-web-search — CLI twin
+- https://github.com/terry2010/claude-free-search — flagship host plugin (Claude Code + Codex/Grok marketplaces)
+- https://github.com/terry2010/copilot-free-search · junie-free-search · cline-free-search · cursor-free-search · vibe-free-search — other host integrations
+- https://github.com/terry2010/kilo-free-search · opencode-free-search · pi-free-search — native in-process plugins
+
+## Links
+
+- README: https://github.com/terry2010/free-search-cli#readme
+- Issues: https://github.com/terry2010/free-search-cli/issues
+- npm: https://www.npmjs.com/package/free-search-cli

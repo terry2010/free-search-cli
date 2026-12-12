@@ -1,6 +1,6 @@
 {
   "name": "free-search-cli",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Command-line web search with zero API keys — 25 free engines, failure-aware fallback, parallel fan-out",
   "type": "module",
   "license": "MIT",
@@ -16,20 +16,28 @@
     "coding-agent",
     "copilot",
     "cursor",
+    "grok",
+    "junie",
     "keyless",
+    "kilo",
     "llm",
     "mcp",
     "mcp-server",
     "multi-engine",
     "no-api-key",
+    "opencode",
+    "pi",
     "search-engine",
+    "tavily-alternative",
+    "vibe",
     "web-search"
   ],
   "files": [
     "bin/",
     "LICENSE",
     "README.md",
-    "llms.txt"
+    "llms.txt",
+    "llms-install.md"
   ],
   "engines": {
     "node": ">=20"
